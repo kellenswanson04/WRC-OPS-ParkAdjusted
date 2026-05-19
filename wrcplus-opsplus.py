@@ -237,10 +237,10 @@ def process_park_adjusted_team_report():
     player_pa['wRC+'] = 100 * (wRAA_per_pa + runs_per_pa * (2.0 - pf_decimal)) / runs_per_pa
     
     # 7. Calculate Pitch-by-Pitch Quality of Contact Metrics
-    lower_barrel_bound = np.maximum(8, 27 - (team_full_data['ExitSpeed'] - 95))
+    lower_barrel_bound = np.maximum(8, 26 - (team_full_data['ExitSpeed'] - 95))
     upper_barrel_bound = np.minimum(50, 30 + (team_full_data['ExitSpeed'] - 95))
     team_full_data['Is_Barrel'] = (team_full_data['ExitSpeed'] >= 95) & (team_full_data['Angle'] >= lower_barrel_bound) & (team_full_data['Angle'] <= upper_barrel_bound)
-    team_full_data['Is_HardHit'] = team_full_data['ExitSpeed'] >= 92.5
+    team_full_data['Is_HardHit'] = team_full_data['ExitSpeed'] >= 95
     team_full_data['Is_SweetSpot'] = (team_full_data['Angle'] >= 10) & (team_full_data['Angle'] <= 32)
     
     contact_stats = team_full_data.groupby('Batter').agg(
